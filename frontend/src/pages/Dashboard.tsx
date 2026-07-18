@@ -35,7 +35,7 @@ function Dashboard({ user, onLogout }) {
   const recognitionRef = useRef(null);
 
   // Map state
-  const [markerPosition, setMarkerPosition] = useState([30.3753, 69.3451]); // Center of Pakistan
+  const [markerPosition, setMarkerPosition] = useState<[number, number]>([30.3753, 69.3451]); // Center of Pakistan
   const [mapAddress, setMapAddress] = useState('Click on map to tag location');
 
   // AI Summary state
@@ -144,7 +144,7 @@ function Dashboard({ user, onLogout }) {
 
   // Voice Recording Control
   const startRecording = () => {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
     if (!SpeechRecognition) {
       toast.error('Speech recognition not supported in this browser');
       return;
@@ -328,7 +328,7 @@ function Dashboard({ user, onLogout }) {
                     placeholder="Start typing or use voice input..."
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
-                    rows="6"
+                    rows={6}
                     className="w-full rounded-xl border border-slate-900 bg-slate-950/50 py-3 pl-4 pr-12 text-sm text-slate-200 placeholder-slate-500 focus:border-emerald-500 focus:outline-none resize-none"
                     required
                   />
